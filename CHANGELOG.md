@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.4.0] - 2026-11-30
+
+### Changed
+
+- Android SDK moves to `io.linkrunner:android-sdk:5.4.0` and iOS `LinkrunnerKit` to 5.4.0. Both now send build facts (debug build, installer, emulator or simulator, App Store or TestFlight) in `device_data`, so installs from a debug build of your app can go to your Test mode project. No API changes. Rebuild the native app (and run `pod install` on iOS) after upgrading.
+
 ## [3.3.1] - 2026-11-24
 
 ### Changed
