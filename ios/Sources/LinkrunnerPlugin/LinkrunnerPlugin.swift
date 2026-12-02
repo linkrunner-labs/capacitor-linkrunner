@@ -22,6 +22,7 @@ public class LinkrunnerPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "enablePIIHashing", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "setPushToken", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "setCustomerUserId", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "setPreinstallAttribution", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "handleDeeplink", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "getPackageVersion", returnType: CAPPluginReturnPromise)
     ]
@@ -260,6 +261,13 @@ public class LinkrunnerPlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
     
+    /**
+     * Preload attribution is Android only, so this resolves without effect
+     */
+    @objc func setPreinstallAttribution(_ call: CAPPluginCall) {
+        call.resolve()
+    }
+
     /**
      * Set the push notification token
      */
