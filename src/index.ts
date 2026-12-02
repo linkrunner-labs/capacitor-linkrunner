@@ -12,7 +12,7 @@ const LinkrunnerPluginInstance = registerPlugin<LinkrunnerPlugin>('Linkrunner', 
 class Linkrunner {
   private token: string | null = null;
   private plugin: LinkrunnerPlugin;
-  private packageVersion: string = '3.3.1';
+  private packageVersion: string = '3.4.0';
 
   constructor() {
     this.plugin = LinkrunnerPluginInstance;
@@ -458,6 +458,26 @@ class Linkrunner {
       console.log('Linkrunner setCustomerUserId successful');
     } catch (error) {
       console.error('Error during Linkrunner setCustomerUserId', error);
+      throw error;
+    }
+  }
+
+  /**
+   * Attribute this install to a preload partner campaign. Call before init. Android only, a no-op on iOS and web.
+   * @param campaign Required preload campaign code
+   * @param partner Optional preload partner id
+   * @param siteId Optional partner site id
+   */
+  async setPreinstallAttribution(campaign: string, partner?: string, siteId?: string): Promise<void> {
+    if (!campaign || campaign.trim().length === 0) {
+      throw new Error('Preinstall campaign cannot be empty');
+    }
+
+    try {
+      await this.plugin.setPreinstallAttribution({ campaign, partner, siteId });
+      console.log('Linkrunner setPreinstallAttribution successful');
+    } catch (error) {
+      console.error('Error during Linkrunner setPreinstallAttribution', error);
       throw error;
     }
   }
