@@ -232,6 +232,18 @@ export interface SetCustomerUserIdOptions {
 }
 
 /**
+ * Options for attributing a preloaded install to a partner campaign
+ */
+export interface SetPreinstallAttributionOptions {
+  /** Required preload campaign code */
+  campaign: string;
+  /** Optional preload partner id */
+  partner?: string;
+  /** Optional partner site id */
+  siteId?: string;
+}
+
+/**
  * Options for handling a deeplink
  */
 export interface HandleDeeplinkOptions {
@@ -338,6 +350,12 @@ export interface LinkrunnerPlugin {
    * @param options Options containing the customer user ID
    */
   setCustomerUserId(options: SetCustomerUserIdOptions): Promise<void>;
+
+  /**
+   * Attribute this install to a preload partner campaign; call before init. Android only, resolves without effect on iOS
+   * @param options Options containing the campaign and optional partner and site id
+   */
+  setPreinstallAttribution(options: SetPreinstallAttributionOptions): Promise<void>;
 
   /**
    * Handle a deeplink for re-engagement attribution

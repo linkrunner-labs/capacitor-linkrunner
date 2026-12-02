@@ -12,6 +12,7 @@ import type {
   EnablePIIHashingOptions,
   SetPushTokenOptions,
   SetCustomerUserIdOptions,
+  SetPreinstallAttributionOptions,
   HandleDeeplinkOptions,
   HandleDeeplinkResult,
   AttributionDataResult,
@@ -61,6 +62,10 @@ export class LinkrunnerWeb extends WebPlugin implements LinkrunnerPlugin {
 
   async setCustomerUserId(options: SetCustomerUserIdOptions): Promise<void> {
     console.warn('Linkrunner: setCustomerUserId is not available on web platform', options);
+  }
+
+  async setPreinstallAttribution(options: SetPreinstallAttributionOptions): Promise<void> {
+    console.warn('Linkrunner: setPreinstallAttribution is not available on web platform', options);
   }
 
   async handleDeeplink(options: HandleDeeplinkOptions): Promise<HandleDeeplinkResult> {

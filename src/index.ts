@@ -463,6 +463,26 @@ class Linkrunner {
   }
 
   /**
+   * Attribute this install to a preload partner campaign. Call before init. Android only, a no-op on iOS and web.
+   * @param campaign Required preload campaign code
+   * @param partner Optional preload partner id
+   * @param siteId Optional partner site id
+   */
+  async setPreinstallAttribution(campaign: string, partner?: string, siteId?: string): Promise<void> {
+    if (!campaign || campaign.trim().length === 0) {
+      throw new Error('Preinstall campaign cannot be empty');
+    }
+
+    try {
+      await this.plugin.setPreinstallAttribution({ campaign, partner, siteId });
+      console.log('Linkrunner setPreinstallAttribution successful');
+    } catch (error) {
+      console.error('Error during Linkrunner setPreinstallAttribution', error);
+      throw error;
+    }
+  }
+
+  /**
    * Handle a deeplink for re-engagement attribution.
    * Call this when the app is opened via a deeplink.
    * @param deeplinkUrl The full deeplink URL that opened the app
