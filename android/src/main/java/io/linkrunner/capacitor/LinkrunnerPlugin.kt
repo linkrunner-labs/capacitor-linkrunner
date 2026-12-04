@@ -464,20 +464,20 @@ class LinkrunnerPlugin : Plugin() {
     }
 
     /**
-     * Attribute this install to a preload partner campaign; must run before init
+     * Attribute this install to a preload partner; must run before init
      */
     @PluginMethod
     fun setPreinstallAttribution(call: PluginCall) {
-        val campaign = call.getString("campaign")
-        if (campaign.isNullOrBlank()) {
-            call.reject("INVALID_PARAMETER", "campaign is required")
+        val partner = call.getString("partner")
+        if (partner.isNullOrBlank()) {
+            call.reject("INVALID_PARAMETER", "partner is required")
             return
         }
 
         try {
             linkrunner.setPreinstallAttribution(
-                campaign = campaign,
-                partner = call.getString("partner"),
+                partner = partner,
+                campaign = call.getString("campaign"),
                 siteId = call.getString("siteId")
             )
             call.resolve()

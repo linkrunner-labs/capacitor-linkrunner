@@ -4,11 +4,11 @@
 
 ### Added
 
-- `setPreinstallAttribution(campaign, partner?, siteId?)` attributes the install to a preload partner campaign. Call it before `init`. On Android it calls the native SDK's `setPreinstallAttribution`. On iOS and web it resolves and does nothing, since there is no preload attribution there. An empty `campaign` throws.
+- `setPreinstallAttribution(partner, campaign?, siteId?)` attributes the install to a preload partner. Call it before `init`. On Android it calls the native SDK's `setPreinstallAttribution`. On iOS and web it resolves and does nothing, since there is no preload attribution there. An empty `partner` throws.
 
 ### Changed
 
-- Android: bundles `io.linkrunner:android-sdk:5.4.0`. On `init` the SDK also reads OEM preload markers (system properties, preload config files and the `LR_PRE_INSTALL_PATH` / `LR_PRE_INSTALL_NAME` manifest meta-data) and sends them with the install, so a preloaded app needs no code change. Set the `LR_PREINSTALL_DISABLED` manifest meta-data to `true` to turn it off. No new permissions. Run `npx cap sync` after upgrading.
+- Android: bundles `io.linkrunner:android-sdk:5.4.0`. On `init` the SDK also reads OEM preload markers (system properties, preload config files and the `LR_PRE_INSTALL_PATH` / `LR_PRE_INSTALL_NAME` manifest meta-data) and sends them with the install, so a preloaded app needs no code change. A plain value in a preload file (for example `com.example.app=huawei`) is read as the partner; a JSON value can also carry the campaign (`c`) and site (`site_id`). This matches the format of existing `pre_install` files. Set the `LR_PREINSTALL_DISABLED` manifest meta-data to `true` to turn it off. No new permissions. Run `npx cap sync` after upgrading.
 - iOS is unchanged (`LinkrunnerKit 5.3.1`).
 
 ## [3.3.1] - 2026-11-24
