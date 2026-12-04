@@ -232,13 +232,13 @@ export interface SetCustomerUserIdOptions {
 }
 
 /**
- * Options for attributing a preloaded install to a partner campaign
+ * Options for attributing a preloaded install to a preload partner
  */
 export interface SetPreinstallAttributionOptions {
-  /** Required preload campaign code */
-  campaign: string;
-  /** Optional preload partner id */
-  partner?: string;
+  /** Required preload partner id */
+  partner: string;
+  /** Optional preload campaign code */
+  campaign?: string;
   /** Optional partner site id */
   siteId?: string;
 }
@@ -352,8 +352,8 @@ export interface LinkrunnerPlugin {
   setCustomerUserId(options: SetCustomerUserIdOptions): Promise<void>;
 
   /**
-   * Attribute this install to a preload partner campaign; call before init. Android only, resolves without effect on iOS
-   * @param options Options containing the campaign and optional partner and site id
+   * Attribute this install to a preload partner; call before init. Android only, resolves without effect on iOS
+   * @param options Options containing the partner and optional campaign and site id
    */
   setPreinstallAttribution(options: SetPreinstallAttributionOptions): Promise<void>;
 

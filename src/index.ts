@@ -463,18 +463,18 @@ class Linkrunner {
   }
 
   /**
-   * Attribute this install to a preload partner campaign. Call before init. Android only, a no-op on iOS and web.
-   * @param campaign Required preload campaign code
-   * @param partner Optional preload partner id
+   * Attribute this install to a preload partner. Call before init. Android only, a no-op on iOS and web.
+   * @param partner Required preload partner id
+   * @param campaign Optional preload campaign code
    * @param siteId Optional partner site id
    */
-  async setPreinstallAttribution(campaign: string, partner?: string, siteId?: string): Promise<void> {
-    if (!campaign || campaign.trim().length === 0) {
-      throw new Error('Preinstall campaign cannot be empty');
+  async setPreinstallAttribution(partner: string, campaign?: string, siteId?: string): Promise<void> {
+    if (typeof partner !== 'string' || partner.trim().length === 0) {
+      throw new Error('Preinstall partner cannot be empty');
     }
 
     try {
-      await this.plugin.setPreinstallAttribution({ campaign, partner, siteId });
+      await this.plugin.setPreinstallAttribution({ partner, campaign, siteId });
       console.log('Linkrunner setPreinstallAttribution successful');
     } catch (error) {
       console.error('Error during Linkrunner setPreinstallAttribution', error);
