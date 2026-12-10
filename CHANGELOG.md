@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.3.2] - 2026-12-10
+
+### Fixed
+
+- iOS: `LinkrunnerKit` moves to 5.3.2, which fixes the App Store Connect rejection ITMS-91064 ("NSPrivacyTracking must be true if NSPrivacyTrackingDomains isn't empty") seen on builds with 5.3.1. The SDK's privacy manifest now sets `NSPrivacyTracking` to `false` with no tracking domains. Collected data types are unchanged, and the IDFA is still read only after ATT is authorised. The CocoaPods dependency is now `~> 5.3.2` and the Swift package `from: "5.3.2"`, so a build can no longer resolve 5.3.1. Run `pod install` (or resolve packages) after upgrading.
+- Android is unchanged (`io.linkrunner:android-sdk:5.3.0`).
+
 ## [3.3.1] - 2026-11-24
 
 ### Changed
