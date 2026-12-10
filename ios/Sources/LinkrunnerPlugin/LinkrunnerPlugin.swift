@@ -1,6 +1,6 @@
 import Foundation
 import Capacitor
-#if canImport(LinkrunnerKit)
+#if !LINKRUNNER_VENDORED
 import LinkrunnerKit
 #endif
 
