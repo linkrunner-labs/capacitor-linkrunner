@@ -1,6 +1,6 @@
 # Changelog
 
-## [3.4.0] - 2026-12-02
+## [3.4.0] - 2026-12-10
 
 ### Added
 
@@ -9,7 +9,15 @@
 ### Changed
 
 - Android: bundles `io.linkrunner:android-sdk:5.4.0`. On `init` the SDK also reads OEM preload markers (system properties, preload config files and the `LR_PRE_INSTALL_PATH` / `LR_PRE_INSTALL_NAME` manifest meta-data) and sends them with the install, so a preloaded app needs no code change. A plain value in a preload file (for example `com.example.app=huawei`) is read as the partner; a JSON value can also carry the campaign (`c`) and site (`site_id`). This matches the format of existing `pre_install` files. Set the `LR_PREINSTALL_DISABLED` manifest meta-data to `true` to turn it off. No new permissions. Run `npx cap sync` after upgrading.
-- iOS is unchanged (`LinkrunnerKit 5.3.1`).
+- iOS is unchanged (`LinkrunnerKit` 5.3.2).
+
+## [3.3.2] - 2026-12-10
+
+### Fixed
+
+- iOS: `LinkrunnerKit` moves to 5.3.2, which fixes the App Store Connect rejection ITMS-91064 ("NSPrivacyTracking must be true if NSPrivacyTrackingDomains isn't empty") seen on builds with 5.3.1. The SDK's privacy manifest now sets `NSPrivacyTracking` to `false` with no tracking domains. Collected data types are unchanged, and the IDFA is still read only after ATT is authorised. The Swift package now pins `exact: "5.3.2"`, so a build can no longer resolve 5.3.1. Run `npx cap sync` after upgrading.
+- iOS: the iOS SDK is now bundled with the plugin for CocoaPods installs, so `pod install` no longer needs the `LinkrunnerKit` pod from CocoaPods trunk (read-only since 2 December 2026). The bundled copy is `LinkrunnerKit` 5.3.2 and ships its privacy manifest as `CapacitorLinkrunner_LinkrunnerKitPrivacy.bundle`. Swift Package Manager installs keep using the `linkrunner-ios` package. No app changes needed. If your Podfile adds `pod 'LinkrunnerKit'` by hand, remove that line.
+- Android is unchanged (`io.linkrunner:android-sdk:5.3.0`).
 
 ## [3.3.1] - 2026-11-24
 
