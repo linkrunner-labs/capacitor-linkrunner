@@ -10,9 +10,11 @@ Pod::Spec.new do |s|
   s.homepage = package['repository']['url']
   s.author = package['author']
   s.source = { :git => package['repository']['url'], :tag => s.version.to_s }
-  s.source_files = 'ios/Sources/**/*.{swift,h,m,c,cc,mm,cpp}'
+  s.source_files = 'ios/Sources/**/*.{swift,h,m,c,cc,mm,cpp}', 'ios/LinkrunnerKit/*.swift'
+  s.resource_bundles = { 'CapacitorLinkrunner_LinkrunnerKitPrivacy' => ['ios/LinkrunnerKit/PrivacyInfo.xcprivacy'] }
+  s.frameworks = 'Foundation', 'UIKit', 'Network'
+  s.libraries = 'sqlite3'
   s.ios.deployment_target = '15.0'
   s.dependency 'Capacitor'
-  s.dependency 'LinkrunnerKit', '~> 5.3.2'
   s.swift_version = '5.1'
 end

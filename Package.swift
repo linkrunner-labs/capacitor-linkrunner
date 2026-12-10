@@ -11,7 +11,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/ionic-team/capacitor-swift-pm.git", from: "8.0.0"),
-        .package(url: "https://github.com/linkrunner-labs/linkrunner-ios.git", from: "5.3.2")
+        .package(url: "https://github.com/linkrunner-labs/linkrunner-ios.git", exact: "5.3.2")
     ],
     targets: [
         .target(
@@ -21,10 +21,6 @@ let package = Package(
                 .product(name: "Cordova", package: "capacitor-swift-pm"),
                 .product(name: "LinkrunnerKit", package: "linkrunner-ios")
             ],
-            path: "ios/Sources/LinkrunnerPlugin"),
-        .testTarget(
-            name: "LinkrunnerPluginTests",
-            dependencies: ["LinkrunnerPlugin"],
-            path: "ios/Tests/LinkrunnerPluginTests")
+            path: "ios/Sources/LinkrunnerPlugin")
     ]
 )

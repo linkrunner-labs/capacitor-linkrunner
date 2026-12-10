@@ -1,6 +1,8 @@
 import Foundation
 import Capacitor
+#if canImport(LinkrunnerKit)
 import LinkrunnerKit
+#endif
 
 /**
  * Capacitor plugin for Linkrunner SDK
