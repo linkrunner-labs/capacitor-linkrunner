@@ -464,6 +464,30 @@ class LinkrunnerPlugin : Plugin() {
     }
 
     /**
+     * Attribute this install to a preload partner; must run before init
+     */
+    @PluginMethod
+    fun setPreinstallAttribution(call: PluginCall) {
+        val partner = call.getString("partner")
+        if (partner.isNullOrBlank()) {
+            call.reject("INVALID_PARAMETER", "partner is required")
+            return
+        }
+
+        try {
+            linkrunner.setPreinstallAttribution(
+                partner = partner,
+                campaign = call.getString("campaign"),
+                siteId = call.getString("siteId")
+            )
+            call.resolve()
+        } catch (e: Exception) {
+            Log.e(TAG, "SetPreinstallAttribution failed", e)
+            call.reject("SET_PREINSTALL_ATTRIBUTION_FAILED", e.message ?: "SetPreinstallAttribution failed")
+        }
+    }
+
+    /**
      * Set the push notification token
      */
     @PluginMethod

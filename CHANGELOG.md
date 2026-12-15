@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.7.0] - 2026-12-15
+
+### Added
+
+- `setPreinstallAttribution(partner, campaign?, siteId?)` attributes the install to a preload partner. Call it before `init`. On Android it calls the native SDK's `setPreinstallAttribution`. On iOS and web it resolves and does nothing, since there is no preload attribution there. An empty `partner` throws.
+
+### Changed
+
+- Android: bundles `io.linkrunner:android-sdk:5.4.0`. On `init` the SDK also reads OEM preload markers (system properties, preload config files and the `LR_PRE_INSTALL_PATH` / `LR_PRE_INSTALL_NAME` manifest meta-data) and sends them with the install, so a preloaded app needs no code change. A plain value in a preload file (for example `com.example.app=huawei`) is read as the partner; a JSON value can also carry the campaign (`c`) and site (`site_id`). This matches the format of existing `pre_install` files. Set the `LR_PREINSTALL_DISABLED` manifest meta-data to `true` to turn it off. No new permissions. Run `npx cap sync` after upgrading.
+
+- Android: bundles `io.linkrunner:android-sdk:5.4.0`. On `init` the SDK also reads OEM preload markers (system properties, preload config files and the `LR_PRE_INSTALL_PATH` / `LR_PRE_INSTALL_NAME` manifest meta-data) and sends them with the install, so a preloaded app needs no code change. Set the `LR_PREINSTALL_DISABLED` manifest meta-data to `true` to turn it off. No new permissions. Run `npx cap sync` after upgrading.
+- iOS is unchanged (`LinkrunnerKit 5.3.1`).
+
 ## [3.6.0] - 2026-12-15
 
 ### Changed
@@ -131,6 +144,7 @@ Rename `capturePayment` to `trackEvent`, pass the old `type` as the event name w
 ### Payment names and dashboard mappings
 
 The event name you pass to `trackEvent` becomes the payment type in reports and in your dashboard event mappings, and it is stored exactly as you send it. If you used one of the old payment types, pass it in uppercase exactly as before (for example `FIRST_PAYMENT` or `DEFAULT`), so your existing mappings, reports and partner templates keep working with no change. A different spelling such as `first_payment` is a new payment type. If you pick a new name such as `purchase`, add a mapping for it in the dashboard before you release, or those payments are not sent to ad networks. `capturePayment` without a type was stored as `DEFAULT`.
+
 ## [2.4.2] - 2026-11-02
 
 - Bumped the native iOS SDK to `LinkrunnerKit 4.3.2`. Fixes SKAdNetwork postbacks arriving with no conversion value on iOS 17.4 and above. LinkrunnerKit 4.1.0 to 4.3.1 called only `AdAttributionKit.Postback.updateConversionValue` on those versions, and Apple mirrors SKAdNetwork updates into AdAttributionKit but not the other way round, so installs from SKAdNetwork-signed networks such as Meta and Google got postbacks with no conversion value. 4.3.2 calls both `Postback.updateConversionValue` and `SKAdNetwork.updatePostbackConversionValue`. No API changes. Android is unchanged (`io.linkrunner:android-sdk:4.4.0`).
