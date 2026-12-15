@@ -17,5 +17,8 @@ Pod::Spec.new do |s|
   s.ios.deployment_target = '15.0'
   s.dependency 'Capacitor'
   s.swift_version = '5.1'
-  s.pod_target_xcconfig = { 'SWIFT_ACTIVE_COMPILATION_CONDITIONS' => '$(inherited) LINKRUNNER_VENDORED' }
+  s.pod_target_xcconfig = {
+    'SWIFT_ACTIVE_COMPILATION_CONDITIONS' => '$(inherited) LINKRUNNER_VENDORED',
+    'SWIFT_OPTIMIZATION_LEVEL' => '-Osize'
+  }
 end
