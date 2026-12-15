@@ -12,7 +12,7 @@ const LinkrunnerPluginInstance = registerPlugin<LinkrunnerPlugin>('Linkrunner', 
 class Linkrunner {
   private token: string | null = null;
   private plugin: LinkrunnerPlugin;
-  private packageVersion: string = '3.6.0';
+  private packageVersion: string = '3.7.0';
 
   constructor() {
     this.plugin = LinkrunnerPluginInstance;
