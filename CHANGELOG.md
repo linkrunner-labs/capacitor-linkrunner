@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.5.0] - 2026-12-15
+
+### Changed
+
+- Android SDK bumped to `io.linkrunner:android-sdk:5.5.0` and iOS SDK to `LinkrunnerKit` 5.4.0. `getAttributionData` and `handleDeeplink` no longer wait for init on a new install, so attribution and deferred deeplinks arrive sooner on the first launch. Events, signup, user data and payments still wait for init.
+- No API changes.
+
 ## [3.4.0] - 2026-12-15
 
 ### Changed
