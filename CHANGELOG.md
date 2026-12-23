@@ -16,6 +16,8 @@
 ### Fixed
 
 - `trackEvent`, `signup`, `setUserData`, `setCustomerUserId`, `setAdditionalData`, `setPushToken`, `capturePayment` and `removePayment` called before `init` are kept in memory and sent after it. Before, they were rejected or ignored.
+- Android: `setAdditionalData` now sends `clevertapId`. Before, the plugin read a different name and the value was lost.
+- Requests saved for one project are never sent to another. After `init` with a different token they wait on the device until that project is used again, for up to 30 days.
 
 Run `npx cap sync` after upgrading.
 

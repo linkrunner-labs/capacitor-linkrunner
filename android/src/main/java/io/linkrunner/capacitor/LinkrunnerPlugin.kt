@@ -627,7 +627,8 @@ class LinkrunnerPlugin : Plugin() {
      */
     private fun convertToIntegrationData(jsObject: JSObject): io.linkrunner.sdk.models.IntegrationData {
         return io.linkrunner.sdk.models.IntegrationData(
-            clevertapId = jsObject.getString("clevertap_id")
+            // The JS key is clevertapId; clevertap_id is what older versions read, so it still works.
+            clevertapId = jsObject.getString("clevertapId") ?: jsObject.getString("clevertap_id")
         )
     }
 }
