@@ -12,7 +12,7 @@ const LinkrunnerPluginInstance = registerPlugin<LinkrunnerPlugin>('Linkrunner', 
 class Linkrunner {
   private token: string | null = null;
   private plugin: LinkrunnerPlugin;
-  private packageVersion: string = '3.3.3';
+  private packageVersion: string = '3.4.0';
 
   constructor() {
     this.plugin = LinkrunnerPluginInstance;
@@ -96,13 +96,6 @@ class Linkrunner {
     data?: Record<string, any>;
     user_data: UserData & { id: string };
   }): Promise<void> {
-    // Check initialization state (token not null)
-    if (!this.token) {
-      const error = 'Linkrunner: Signup failed, SDK not initialized';
-      console.error(error);
-      throw new Error(error);
-    }
-
     // Validate user_data contains required id field
     if (!options.user_data || !options.user_data.id || options.user_data.id.trim().length === 0) {
       const error = 'Linkrunner: Signup failed, user_data.id is required';
@@ -132,13 +125,6 @@ class Linkrunner {
    * @param user_data User data to update
    */
   async setUserData(user_data: UserData): Promise<void> {
-    // Check initialization state
-    if (!this.token) {
-      const error = 'Linkrunner: SetUserData failed, SDK not initialized';
-      console.error(error);
-      throw new Error(error);
-    }
-
     if (!user_data) {
       const error = 'Linkrunner: SetUserData failed, user_data is required';
       console.error(error);
@@ -171,13 +157,6 @@ class Linkrunner {
     type?: PaymentType;
     status?: PaymentStatus;
   }): Promise<void> {
-    // Check initialization state
-    if (!this.token) {
-      const error = 'Linkrunner: CapturePayment failed, SDK not initialized';
-      console.error(error);
-      throw new Error(error);
-    }
-
     if (!options.paymentId || options.paymentId.trim().length === 0) {
       const error = 'Linkrunner: CapturePayment failed, paymentId is required';
       console.error(error);
@@ -251,13 +230,6 @@ class Linkrunner {
     paymentId?: string;
     userId: string;
   }): Promise<void> {
-    // Check initialization state
-    if (!this.token) {
-      const error = 'Linkrunner: RemovePayment failed, SDK not initialized';
-      console.error(error);
-      throw new Error(error);
-    }
-
     // Validate required userId field
     if (!options.userId || options.userId.trim().length === 0) {
       const error = 'Linkrunner: RemovePayment failed, userId is required';
@@ -291,13 +263,6 @@ class Linkrunner {
     eventData?: Record<string, any>,
     eventId?: string | number
   ): Promise<void> {
-    // Check initialization state
-    if (!this.token) {
-      const error = 'Linkrunner: TrackEvent failed, SDK not initialized';
-      console.error(error);
-      throw new Error(error);
-    }
-
     // Validate eventName is not empty/null/whitespace
     if (!eventName || eventName.trim().length === 0) {
       const error = 'Linkrunner: TrackEvent failed, eventName is required';
@@ -370,13 +335,6 @@ class Linkrunner {
   async setAdditionalData(
     integrationData: IntegrationData
   ): Promise<void> {
-    // Check initialization state
-    if (!this.token) {
-      const error = 'Linkrunner: SetAdditionalData failed, SDK not initialized';
-      console.error(error);
-      throw new Error(error);
-    }
-
     // Validate integrationData is not empty (has keys)
     if (!integrationData || Object.keys(integrationData).length === 0) {
       const error = 'Linkrunner: SetAdditionalData failed, integrationData cannot be empty';
@@ -425,11 +383,6 @@ class Linkrunner {
    * @param pushToken Required push token (FCM on Android, APNs on iOS)
    */
   async setPushToken(pushToken: string): Promise<void> {
-    if (!this.token) {
-      console.error('Linkrunner: Setting push token failed, SDK not initialized');
-      return;
-    }
-
     if (!pushToken || pushToken.trim().length === 0) {
       throw new Error('Push token cannot be empty');
     }
@@ -444,11 +397,6 @@ class Linkrunner {
   }
 
   async setCustomerUserId(userId: string): Promise<void> {
-    if (!this.token) {
-      console.error('Linkrunner: Setting customer user ID failed, SDK not initialized');
-      return;
-    }
-
     if (!userId || userId.trim().length === 0) {
       throw new Error('Customer user ID cannot be empty');
     }
