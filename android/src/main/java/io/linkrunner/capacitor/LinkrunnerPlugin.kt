@@ -104,7 +104,7 @@ class LinkrunnerPlugin : Plugin() {
 
         try {
             val userData = convertToUserDataRequest(userDataObj, requireId = true)
-            val dataMap = additionalData?.let { convertJSObjectToMap(it) }
+            val dataMap = additionalData?.let { jsonObjectToMap(it) }
 
             coroutineScope.launch {
                 try {
@@ -188,22 +188,6 @@ class LinkrunnerPlugin : Plugin() {
             netcoreDeviceGuid = jsObject.getString("netcore_device_guid"),
             moengageUserId = jsObject.getString("moengage_user_id")
         )
-    }
-
-    /**
-     * Convert JSObject to Map
-     */
-    private fun convertJSObjectToMap(jsObject: JSObject): Map<String, Any> {
-        val map = mutableMapOf<String, Any>()
-        val iterator = jsObject.keys()
-        while (iterator.hasNext()) {
-            val key = iterator.next()
-            val value = jsObject.get(key)
-            if (value != null) {
-                map[key] = value
-            }
-        }
-        return map
     }
 
     /**
@@ -348,7 +332,7 @@ class LinkrunnerPlugin : Plugin() {
         }
 
         try {
-            val eventDataMap = eventData?.let { convertJSObjectToMap(it) }
+            val eventDataMap = eventData?.let { jsonObjectToMap(it) }
 
             coroutineScope.launch {
                 try {
