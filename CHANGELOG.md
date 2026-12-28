@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.4.1] - 2026-12-28
+
+### Fixed
+
+- Android: lists and objects inside event data and signup data, such as `content_ids` and `contents`, now keep their shape. Before, `["product_123"]` was sent as `{"values":["product_123"]}`, so Google did not get the product ids and Meta got them in the wrong format.
+
+Run `npx cap sync` after upgrading.
+
 ## [3.4.0] - 2026-12-23
 
 ### Changed
